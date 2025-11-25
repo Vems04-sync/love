@@ -1,0 +1,72 @@
+/* Styles for the I LOVE YOU emotes page */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Playfair Display", serif;
+  background: radial-gradient(circle at 20% 20%, #f4f0ff 0%, transparent 15%), linear-gradient(135deg,#c9b6ff 0%,#efe1ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.emotes { position: absolute; inset: 0; pointer-events: none; }
+.emote {
+  position: absolute;
+  font-size: 48px;
+  color: #6b4eff;
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  animation: floatFade 3s ease-in-out infinite;
+  will-change: opacity, transform;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.emote:nth-child(1){ left:10%; top:20%; animation-delay:0s; font-size:56px; }
+.emote:nth-child(2){ left:80%; top:30%; animation-delay:0.4s; font-size:64px; }
+.emote:nth-child(3){ left:20%; top:70%; animation-delay:0.8s; font-size:50px; }
+.emote:nth-child(4){ left:75%; top:75%; animation-delay:1.2s; font-size:58px; }
+.emote:nth-child(5){ left:50%; top:10%; animation-delay:1.6s; font-size:48px; }
+.emote:nth-child(6){ left:45%; top:80%; animation-delay:2s; font-size:60px; }
+
+@keyframes floatFade {
+  0% { opacity: 0; transform: translateY(8px) scale(0.92); }
+  10% { opacity: 1; transform: translateY(0) scale(1); }
+  60% { opacity: 1; transform: translateY(-6px) scale(1.02); }
+  100% { opacity: 0; transform: translateY(-12px) scale(0.96); }
+}
+
+.message {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(32px, 8vw, 96px);
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 0;
+  padding: 12px 24px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+  border-radius: 12px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(102,80,255,0.12);
+  opacity: 0;
+  animation: messageFade 900ms ease-in-out forwards;
+}
+
+@keyframes messageFade {
+  0% { opacity: 0; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .emote, .message { animation: none; opacity: 1; transform: none; }
+}
